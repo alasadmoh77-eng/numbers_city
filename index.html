@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#90CAF9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="مدينة الأرقام">
+  <title>مدينة الأرقام للأطفال</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon-192.svg">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== SPARKLE CANVAS (background particles) ========== -->
+  <div id="sparkle-layer" class="sparkle-layer"></div>
+
+  <!-- ================================================================== -->
+  <!--  SCREEN 1: SPLASH                                                  -->
+  <!-- ================================================================== -->
+  <div id="screen-splash" class="screen active">
+    <div class="splash-container">
+      <div class="splash-clouds">
+        <span class="cloud cloud-1"></span>
+        <span class="cloud cloud-2"></span>
+        <span class="cloud cloud-3"></span>
+      </div>
+
+      <div class="splash-mascot-wrap">
+        <div class="splash-mascot" aria-label="الأرنب المرشد">🐰</div>
+        <div class="splash-mascot-shadow"></div>
+      </div>
+
+      <h1 class="splash-title">
+        <span class="title-word title-city">مدينة</span>
+        <span class="title-word title-numbers">الأرقام</span>
+        <span class="title-sub">للأطفال</span>
+      </h1>
+
+      <p class="splash-desc">تعلم الأرقام من ١ إلى ٢٠ مع الأرنب اللطيف!</p>
+
+      <button id="btn-splash-start" class="btn btn-primary btn-huge btn-bounce">
+        <span>هيا نبدأ</span>
+        <span class="btn-icon">🚀</span>
+      </button>
+
+      <div class="splash-decor">
+        <span class="decor-item decor-star-1">⭐</span>
+        <span class="decor-item decor-star-2">🌟</span>
+        <span class="decor-item decor-star-3">⭐</span>
+      </div>
+
+      <div class="splash-building">
+        <span class="building b1"></span>
+        <span class="building b2"></span>
+        <span class="building b3"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!--  SCREEN 2: HOME                                                    -->
+  <!-- ================================================================== -->
+  <div id="screen-home" class="screen">
+    <div class="home-bg-decor"></div>
+
+    <div class="home-container">
+      <!-- Header area with stars -->
+      <div class="home-top-bar">
+        <div class="home-avatar">
+          <span class="avatar-icon">🐰</span>
+          <span class="avatar-badge" id="home-total-stars">⭐ ٠</span>
+        </div>
+        <h2 class="home-heading">مدينة الأرقام</h2>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="btn btn-icon-only" id="btn-parents-gate" title="بوابة الوالدين">👨‍👩‍👦</button>
+          <button class="btn btn-icon-only" id="btn-sound-toggle" title="الصوت">🔊</button>
+        </div>
+      </div>
+
+      <!-- Mascot welcome -->
+      <div class="home-mascot-section">
+        <div class="home-mascot">🐰</div>
+        <div class="home-speech-bubble">
+          <span id="home-bubble-text">!هيا نتعلم الأرقام</span>
+        </div>
+      </div>
+
+      <!-- Main CTA -->
+      <button id="btn-play-all" class="btn btn-primary btn-xl btn-bounce">
+        <span class="btn-icon">🎮</span>
+        <span>ابدأ اللعب</span>
+      </button>
+
+      <!-- Category cards grid -->
+      <div class="home-categories">
+        <button class="cat-card" data-category="recognize">
+          <span class="cat-icon">🔢</span>
+          <span class="cat-name">تعلم الأرقام</span>
+          <span class="cat-desc">تعرف على شكل الأرقام</span>
+        </button>
+
+        <button class="cat-card" data-category="count">
+          <span class="cat-icon">🧮</span>
+          <span class="cat-name">العد</span>
+          <span class="cat-desc">عد الأشياء</span>
+        </button>
+
+        <button class="cat-card" data-category="match">
+          <span class="cat-icon">🔗</span>
+          <span class="cat-name">المطابقة</span>
+          <span class="cat-desc">وصل الرقم بالكمية</span>
+        </button>
+
+        <button class="cat-card" data-category="order">
+          <span class="cat-icon">📝</span>
+          <span class="cat-name">ترتيب الأرقام</span>
+          <span class="cat-desc">رتب من الأصغر للأكبر</span>
+        </button>
+
+        <button class="cat-card cat-card-accent" data-screen="screen-achievements">
+          <span class="cat-icon">🏆</span>
+          <span class="cat-name">الجوائز</span>
+          <span class="cat-desc">شاهد إنجازاتك</span>
+        </button>
+
+        <button class="cat-card cat-card-accent" data-screen="screen-piano">
+          <span class="cat-icon">🎹</span>
+          <span class="cat-name">بيانو الأرقام</span>
+          <span class="cat-desc">اعزف وتعلّم الألحان</span>
+        </button>
+
+        <button class="cat-card cat-card-accent" data-screen="screen-settings">
+          <span class="cat-icon">⚙️</span>
+          <span class="cat-name">الإعدادات</span>
+          <span class="cat-desc">الصوت والمساعدة</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!--  SCREEN 3: LEVEL SELECT (worlds → sub-levels)                     -->
+  <!-- ================================================================== -->
+  <div id="screen-levels" class="screen">
+    <header class="screen-header">
+      <button class="btn btn-ghost" id="levels-back-btn">→ الرئيسية</button>
+      <h2 class="screen-title" id="levels-category-title">اختر العالم</h2>
+      <div class="header-stars" id="levels-header-stars">
+        <span id="levels-total-stars">⭐ ٠</span>
+      </div>
+    </header>
+    <main class="screen-body">
+      <!-- Worlds list (shown by default) -->
+      <div class="worlds-grid" id="worlds-grid"></div>
+      <!-- World detail panel (shown when a world is selected) -->
+      <div class="world-detail" id="world-detail" style="display:none;"></div>
+    </main>
+  </div>
+
+  <!-- ================================================================== -->
+  <!--  SCREEN 5: GAME PLAY                                               -->
+  <!-- ================================================================== -->
+  <div id="screen-game" class="screen">
+    <header class="screen-header">
+      <button class="btn btn-ghost" id="game-back-btn">→ المراحل</button>
+      <h2 class="screen-title" id="game-title">اللعبة</h2>
+      <div class="header-stars">
+        <span id="game-stars">⭐ ٠</span>
+      </div>
+    </header>
+    <main class="screen-body">
+      <div class="game-area" id="game-area"></div>
+    </main>
+  </div>
+
+  <!-- ================================================================== -->
+  <!--  SCREEN: WORLD COMPLETION                                         -->
+  <!-- ================================================================== -->
+  <div id="screen-world-done" class="screen">
+    <div class="reward-container">
+      <div class="reward-card world-done-card">
+        <div class="world-done-icon" id="world-done-icon">🏠</div>
+        <h2 id="world-done-title" class="world-done-title">أحسنت!</h2>
+        <p id="world-done-message" class="world-done-message">لقد أكملت عالم البداية</p>
+        <div class="world-done-stars" id="world-done-stars"></div>
+        <div class="world-done-buttons">
+          <button class="btn btn-primary" id="btn-next-world">
+            🚀 العالم التالي
+          </button>
+          <button class="btn btn-secondary" id="btn-world-done-levels">
+            📋 قائمة العوالم
+          </button>
+          <button class="btn btn-ghost" id="btn-world-done-home">
+            🏠 الرئيسية
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!--  SCREEN: FINAL COMPLETION                                         -->
+  <!-- ================================================================== -->
+  <div id="screen-final-done" class="screen">
+    <div class="reward-container final-container">
+      <div class="reward-card final-card">
+        <div class="final-mascot">🐰</div>
+        <h2 class="final-title">مبروك!</h2>
+        <p class="final-message">لقد تعلمت الأرقام من ١ إلى ٢٠</p>
+        <div class="final-stars" id="final-stars"></div>
+        <p class="final-sub" id="final-total"></p>
+        <div class="world-done-buttons">
+          <button class="btn btn-primary" id="btn-final-home">
+            🏠 الرئيسية
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!--  SCREEN 6: REWARD                                                  -->
+  <!-- ================================================================== -->
+  <div id="screen-reward" class="screen">
+    <div class="reward-container">
+      <div class="reward-card">
+        <div class="reward-mascot">🐰</div>
+        <h2 id="reward-title" class="reward-title">أحسنت!</h2>
+        <div class="reward-stars" id="reward-stars"></div>
+        <p id="reward-message" class="reward-message">عمل رائع!</p>
+        <div class="reward-buttons">
+          <button class="btn btn-primary" id="btn-replay">🔁 حاول مرة أخرى</button>
+          <button class="btn btn-secondary" id="btn-next">▶️ المرحلة التالية</button>
+          <button class="btn btn-ghost" id="btn-reward-levels">📋 قائمة المراحل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!--  SCREEN 7: ACHIEVEMENTS / الجوائز                                   -->
+  <!-- ================================================================== -->
+  <div id="screen-achievements" class="screen">
+    <header class="screen-header">
+      <button class="btn btn-ghost btn-back" data-target="screen-home">→ الرئيسية</button>
+      <h2 class="screen-title">🏆 الجوائز والإنجازات</h2>
+    </header>
+    <main class="screen-body">
+      <div class="achievements-card" id="achievements-content"></div>
+    </main>
+  </div>
+
+  <!-- ================================================================== -->
+  <!--  SCREEN 8: SETTINGS / الإعدادات                                     -->
+  <!-- ================================================================== -->
+  <div id="screen-settings" class="screen">
+    <header class="screen-header">
+      <button class="btn btn-ghost btn-back" data-target="screen-home">→ الرئيسية</button>
+      <h2 class="screen-title">⚙️ الإعدادات</h2>
+    </header>
+    <main class="screen-body">
+      <div class="settings-list" id="settings-list"></div>
+    </main>
+  </div>
+
+  <!-- ================================================================== -->
+  <!--  SCREEN 9: PIANO / بيانو الأرقام الموسيقي                             -->
+  <!-- ================================================================== -->
+  <div id="screen-piano" class="screen">
+    <header class="screen-header">
+      <button class="btn btn-ghost btn-back" data-target="screen-home">→ الرئيسية</button>
+      <h2 class="screen-title">بيانو الأرقام التعليمي 🎹</h2>
+    </header>
+    <main class="screen-body piano-body">
+      <!-- Subtitle -->
+      <p class="piano-subtitle">اضغط على الرقم واستمع وتعلّم 🐰</p>
+
+      <!-- Selected Number Display Card -->
+      <div class="piano-display-card" id="piano-display-card">
+        <div class="piano-display-placeholder" id="piano-display-placeholder">
+          اختر رقمًا من البيانو 👇
+        </div>
+        <div class="piano-display-content hidden" id="piano-display-content">
+          <div class="piano-display-main">
+            <span class="piano-display-digit" id="piano-display-digit">?</span>
+            <span class="piano-display-name" id="piano-display-name">...</span>
+          </div>
+          <!-- Quantity objects area -->
+          <div class="piano-display-objects" id="piano-display-objects">
+            <!-- Stars drawn dynamically -->
+          </div>
+          <div class="piano-display-message" id="piano-display-message">
+            ...
+          </div>
+        </div>
+      </div>
+
+      <!-- Instrument selector -->
+      <div class="piano-controls">
+        <button class="piano-inst-btn active" data-inst="piano">🎹 بيانو</button>
+        <button class="piano-inst-btn" data-inst="xylophone">🔔 إكسيلوفون</button>
+        <button class="piano-inst-btn" data-inst="synth">⚡ سينث</button>
+      </div>
+
+      <!-- Piano Tabs (1-10 vs 11-20) -->
+      <div class="piano-tabs-container">
+        <button class="piano-tab-btn active" data-range="1-10">١ - ١٠</button>
+        <button class="piano-tab-btn" data-range="11-20">١١ - ٢٠</button>
+      </div>
+
+      <!-- Melody buttons -->
+      <div class="piano-controls" style="margin-top: 5px;">
+        <button class="piano-inst-btn" id="btn-piano-play" style="background: var(--teal-400); color: white; border-radius: var(--radius-full); box-shadow: var(--shadow-sm);">🎵 تشغيل لحن الأرقام</button>
+        <button class="piano-inst-btn" id="btn-piano-stop" style="background: var(--coral-400); color: white; border-radius: var(--radius-full); box-shadow: var(--shadow-sm); margin-right: 8px;">⏹️ إيقاف</button>
+      </div>
+
+      <!-- Scrollable keyboard container -->
+      <div class="piano-keyboard-wrapper">
+        <div class="piano-keyboard" id="piano-keys-container">
+          <!-- Dynamic keys will be rendered here -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================================================================== -->
+  <!--  SCREEN 9: PARENTS / منطقة الوالدين                                  -->
+  <!-- ================================================================== -->
+  <div id="screen-parents" class="screen">
+    <header class="screen-header">
+      <button class="btn btn-ghost" id="parents-back-btn">→ الرئيسية</button>
+      <h2 class="screen-title">👨‍👩‍👦 منطقة الوالدين</h2>
+    </header>
+    <main class="screen-body">
+      <!-- Tabs header -->
+      <div class="parents-tabs">
+        <button class="parents-tab-btn active" data-tab="tab-stats">📊 الإحصائيات</button>
+        <button class="parents-tab-btn" data-tab="tab-tips">💡 نصائح تعليمية</button>
+        <button class="parents-tab-btn" data-tab="tab-parent-settings">⚙️ التحكم والتحجيم</button>
+      </div>
+
+      <!-- Tab 1: Stats -->
+      <div class="parents-tab-content active" id="tab-stats">
+        <div class="parents-card">
+          <h3>🕒 إحصائيات النشاط</h3>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-val" id="parent-stat-playtime">٠ دقيقة</span>
+              <span class="stat-lbl">وقت اللعب الإجمالي</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val" id="parent-stat-stars">⭐ ٠</span>
+              <span class="stat-lbl">النجوم الكلية</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val" id="parent-stat-levels">٠ / ٠</span>
+              <span class="stat-lbl">المراحل المكتملة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="parents-card">
+          <h3>✅ الأرقام المتقنة (تعلمها الطفل)</h3>
+          <div class="parent-learned-numbers-grid" id="parent-learned-grid">
+            <!-- Filled dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Tips -->
+      <div class="parents-tab-content" id="tab-tips">
+        <div class="parents-card parents-tips-list">
+          <h3>💡 كيف تساعد طفلك في تعلم الأرقام؟</h3>
+          <div class="tip-item">
+            <span class="tip-num">١</span>
+            <p><strong>اربط الأرقام بالحياة الواقعية:</strong> شجع طفلك على عد أشياء ملموسة حوله، مثل عدد الكراسي، الفواكه، أو قطع المكعبات أثناء اللعب.</p>
+          </div>
+          <div class="tip-item">
+            <span class="tip-num">٢</span>
+            <p><strong>كتابة الأرقام بطرق تفاعلية:</strong> استخدم الرمل، الصلصال، أو الرسم بالماء في الهواء لمساعدة الطفل على ترسيخ اتجاهات رسم الأرقام بشكل حركي وممتع.</p>
+          </div>
+          <div class="tip-item">
+            <span class="tip-num">٣</span>
+            <p><strong>التغذية الراجعة الإيجابية:</strong> تجنب الضغط على الطفل عند ارتكاب الأخطاء. اللعبة مصممة لتقديم محاولات غير محدودة وتوجيه إيجابي لبناء الثقة.</p>
+          </div>
+          <div class="tip-item">
+            <span class="tip-num">٤</span>
+            <p><strong>تنظيم وقت الشاشة:</strong> ينصح بتقسيم اللعب إلى فترات قصيرة (١٥-٢٠ دقيقة يومياً) لضمان تفاعل إيجابي وحماية عين الطفل.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Settings -->
+      <div class="parents-tab-content" id="tab-parent-settings">
+        <div class="parents-card">
+          <h3>🕒 حد وقت اللعب اليومي</h3>
+          <p class="setting-desc">يتم قفل اللعبة تلقائياً وإرشاد الطفل لأخذ استراحة عند انتهاء الوقت المحدد.</p>
+          <div class="playtime-options">
+            <label class="playtime-opt">
+              <input type="radio" name="playtime-limit" value="0" checked>
+              <span>مفتوح</span>
+            </label>
+            <label class="playtime-opt">
+              <input type="radio" name="playtime-limit" value="15">
+              <span>١٥ دقيقة</span>
+            </label>
+            <label class="playtime-opt">
+              <input type="radio" name="playtime-limit" value="30">
+              <span>٣٠ دقيقة</span>
+            </label>
+            <label class="playtime-opt">
+              <input type="radio" name="playtime-limit" value="45">
+              <span>٤٥ دقيقة</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="parents-card">
+          <h3>✏️ مستوى دقة تتبع الأرقام</h3>
+          <p class="setting-desc">يتحكم في مدى التسامح في جودة خط الطفل عند كتابة الأرقام على الشاشة.</p>
+          <div class="playtime-options">
+            <label class="playtime-opt">
+              <input type="radio" name="trace-diff" value="easy" checked>
+              <span>سهل (متسامح)</span>
+            </label>
+            <label class="playtime-opt">
+              <input type="radio" name="trace-diff" value="normal">
+              <span>متوسط</span>
+            </label>
+            <label class="playtime-opt">
+              <input type="radio" name="trace-diff" value="hard">
+              <span>دقيق</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="parents-card">
+          <h3>🔄 حذف البيانات والتقدم</h3>
+          <p class="setting-desc">حذف كافة النجوم، المراحل المكتملة، وإحصائيات وقت اللعب بشكل نهائي.</p>
+          <button class="btn btn-primary" id="btn-parents-reset" style="background:#C62828;width:100%;margin-top:0.5rem;">حذف كل التقدم والبيانات 🗑️</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================================================================== -->
+  <!--  SCREEN 10: TIME LOCK / قفل وقت اللعب                             -->
+  <!-- ================================================================== -->
+  <div id="screen-time-lock" class="screen">
+    <div class="reward-container">
+      <div class="reward-card time-lock-card">
+        <div class="time-lock-mascot">🐰💤</div>
+        <h2>حان وقت الراحة!</h2>
+        <p class="time-lock-msg">
+          لقد لعبنا وتعلمنا الكثير اليوم يا بطل!<br>
+          هيا نأخذ استراحة قصيرة الآن، ونكمل اللعب لاحقاً.
+        </p>
+        <div class="time-lock-buttons">
+          <button class="btn btn-primary" id="btn-extend-playtime">
+            🔑 تمديد الوقت (للوالدين)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL OVERLAY ============ -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script src="js/audio.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/games/game-recognize.js"></script>
+  <script src="js/games/game-count.js"></script>
+  <script src="js/games/game-match.js"></script>
+  <script src="js/games/game-order.js"></script>
+  <script src="js/games/game-missing.js"></script>
+  <script src="js/games/game-trace.js"></script>
+  <script src="js/games/game-challenge.js"></script>
+  <script src="js/games/game-balloon.js"></script>
+  <script src="js/games/game-hidden.js"></script>
+  <script src="js/games/game-piano.js"></script>
+  <script src="js/games/game-feed.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
