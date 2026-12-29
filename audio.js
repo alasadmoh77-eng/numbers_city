@@ -155,7 +155,7 @@ const AudioManager = (() => {
   }
 
   function speakNumber(num) {
-    const path = `assets/sounds/numbers/${num}.mp3`;
+    const path = `${num}.mp3`;
     return playAudioFile(path);
   }
 
@@ -165,7 +165,7 @@ const AudioManager = (() => {
     // 1. Direct match in static phrases
     if (PHRASE_FILES[cleanKey]) {
       const filename = PHRASE_FILES[cleanKey];
-      return playAudioFile(`assets/sounds/phrases/${filename}.mp3`);
+      return playAudioFile(`${filename}.mp3`);
     }
 
     // 2. Dynamic Level Intros: e.g., "تعرّف على الأرقام، عالم البداية"
@@ -194,7 +194,7 @@ const AudioManager = (() => {
       const modeKey = modeNames[match[1]];
       const worldKey = worldNames[match[2]];
       if (modeKey && worldKey) {
-        return playAudioFile(`assets/sounds/phrases/mode_${modeKey}_${worldKey}.mp3`);
+        return playAudioFile(`mode_${modeKey}_${worldKey}.mp3`);
       }
     }
 
@@ -204,7 +204,7 @@ const AudioManager = (() => {
       const names = ['واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة', 'عشرة', 'أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر', 'عشرون'];
       const numId = names.indexOf(numName) + 1;
       if (numId > 0) {
-        return playAudioFile(`assets/sounds/phrases/balloon_target_${numId}.mp3`);
+        return playAudioFile(`balloon_target_${numId}.mp3`);
       }
     }
 
@@ -214,7 +214,7 @@ const AudioManager = (() => {
       const foundName = names.find(n => cleanKey.includes(n));
       if (foundName) {
         const numId = names.indexOf(foundName) + 1;
-        return playAudioFile(`assets/sounds/phrases/feed_target_${numId}.mp3`);
+        return playAudioFile(`feed_target_${numId}.mp3`);
       }
     }
 
@@ -225,10 +225,10 @@ const AudioManager = (() => {
   function speakEncouragement(isCorrect) {
     if (isCorrect) {
       const idx = Math.floor(Math.random() * 5) + 1; // 1 to 5
-      return playAudioFile(`assets/sounds/encouragements/correct_${idx}.mp3`);
+      return playAudioFile(`correct_${idx}.mp3`);
     } else {
       const idx = Math.floor(Math.random() * 3) + 1; // 1 to 3
-      return playAudioFile(`assets/sounds/encouragements/wrong_${idx}.mp3`);
+      return playAudioFile(`wrong_${idx}.mp3`);
     }
   }
 
